@@ -1,0 +1,5 @@
+fotos/
+ergebnis/
+__pycache__/
+config.yaml
+*.eml
