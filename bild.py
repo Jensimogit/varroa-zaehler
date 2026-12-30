@@ -12,7 +12,7 @@ crops = json.loads(os.environ.get("CROPS", "{}"))
 session = onnxruntime.InferenceSession("/app/varrodetector.onnx", providers=["CPUExecutionProvider"])
 out = []
 for name in sorted(os.listdir("/in")):
-    n = name.split(".")[0]
+    n = os.path.splitext(name)[0]
     try:
         im = Image.open(f"/in/{name}", formats=["JPEG", "PNG", "HEIF"])
         if im.width * im.height > Image.MAX_IMAGE_PIXELS or min(im.size) < 800:

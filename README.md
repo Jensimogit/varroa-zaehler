@@ -16,7 +16,7 @@ Zählt Varroamilben auf Fotos von Windeln (Bodeneinlagen) und zeichnet um jede e
 ## Zählen
 
 ```bash
-docker build -t varroa-zaehler .
+docker build -t varroa-zaehler .          # hängt der Download: --network host ergänzen
 mkdir -p fotos ergebnis          # JPEG, PNG oder HEIC nach fotos/ legen
 docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/fotos:/in:ro" -v "$PWD/ergebnis:/out" varroa-zaehler
 ```
@@ -25,6 +25,17 @@ In `ergebnis/` liegen je Foto `…_milben.jpg` (mit Rahmen), `…_foto.jpg` (ohn
 
 **Vier Teilbilder einer Windel:** An den Trennlinien abschneiden, damit am Rand nichts doppelt zählt, Anteile links, oben, rechts, unten:
 `-e CROPS='{"feld1": [0, 0, 0.93, 0.95]}'` (Name des Fotos ohne Endung).
+
+## Mit Claude Code
+
+Der Skill [`milben-zaehlen`](skills/milben-zaehlen/SKILL.md) lässt Claude Code zählen, die Rahmen prüfen und Teilbilder abschneiden und addieren. Installieren, danach eine neue Sitzung starten:
+
+```bash
+mkdir -p ~/.claude/skills && cp -r skills/milben-zaehlen ~/.claude/skills/
+```
+
+Dann zum Beispiel: „Zähl die Milben auf den Fotos in ~/Bilder/windel“. Claude braucht dafür Docker auf demselben Rechner. Das Zählen läuft lokal, die markierten Bilder sieht sich Claude aber an, sie gehen also an Anthropic.
+Zum reinen Zählen braucht es Claude nicht.
 
 ## Genauigkeit
 
