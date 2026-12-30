@@ -14,6 +14,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 CONF = yaml.safe_load((Path.home() / ".config/varroa-zaehlservice/config.yaml").read_text())
 ADDRESS = CONF["address"].lower()
+SOURCE = "https://github.com/Jensimogit/varroa-zaehler"      # whoever changes the code names the own copy in the config (AGPL)
 WORK = Path.home() / ".cache/varroa-zaehlservice"
 KNOWN = Path.home() / ".config/varroa-zaehlservice/bekannt.txt"
 MOST, LARGEST = 8, 40_000_000
@@ -39,7 +40,8 @@ Viele Grüße
 --
 Deine Mail wird von Hand gelöscht. Die erzeugten Bilder hebe ich bis zur Bewertung des Modells auf, sie enthalten keine Metadaten oder GPS-Daten. Verarbeitet wird die Mail mit der KI Claude von Anthropic, der Text wird dabei nicht ausgewertet. Die Milben zählt ein spezialisiertes KI-Modell auf meinem eigenen Server: VarroDetector der Universitäten Saragossa und La Rioja
 https://github.com/jodivaso/varrodetector
-Studie: https://www.mdpi.com/2077-0472/15/9/969{code}
+Studie: https://www.mdpi.com/2077-0472/15/9/969
+Quellcode dieser Zählung: {source}
 """
 
 
@@ -124,7 +126,7 @@ def answer(uid, total, without, send, new):
     if total:
         lines.append(f"Zusammen: {whole} Milben")
     text = TEXT.format(fotos="das Foto" if len(good) == 1 else "die Fotos", zahlen="\n".join(lines), name=CONF["name"],
-                       code=f"\nMein Quellcode dazu: {CONF['source']}" if CONF.get("source") else "")
+                       source=CONF.get("source", SOURCE))
     cmd = ["usermail", "--to", info["an"], "-s", info["betreff"], "-b", text, "--no-bcc"]
     if re.fullmatch(r"<[^<>\s]+>", info["message_id"]):
         cmd += ["--in-reply-to", info["message_id"]]

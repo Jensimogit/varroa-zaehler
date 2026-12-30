@@ -2,4 +2,4 @@
 address: milben@example.org      # only mails to this address are counted
 name: Vorname                    # signature
 image: varroa-zaehler            # container image
-source: https://github.com/Jensimogit/varroa-zaehler   # shown in the answer
+# source: https://…            # only if you changed the code: link to your version, shown in the answer (AGPL)
